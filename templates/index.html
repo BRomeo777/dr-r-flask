@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="consultation-box">
+    <h2>How can I help you today?</h2>
+    <p>Describe your symptoms and I'll provide guidance.</p>
+    
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    
+    <form action="/consult" method="POST">
+        <textarea 
+            name="symptoms" 
+            placeholder="Example: I have had fever and headache for 3 days..."
+            rows="4"
+            required
+        ></textarea>
+        <button type="submit" class="btn-primary">Get Advice</button>
+    </form>
+    
+    <div class="examples">
+        <small>Examples: "Chest pain when climbing hills" • "My child has diarrhea" • "Severe headache with vomiting"</small>
+    </div>
+</div>
+{% endblock %}

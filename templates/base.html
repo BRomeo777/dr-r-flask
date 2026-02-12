@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dr. R - AI Doctor for Rwanda{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Dr. R</h1>
+            <p>AI General Practitioner for Rwanda</p>
+        </header>
+        
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        
+        <footer>
+            <p>⚠️ This is an AI assistant, not a replacement for real medical care. Emergency: 912 | 913 | 114</p>
+        </footer>
+    </div>
+</body>
+</html>

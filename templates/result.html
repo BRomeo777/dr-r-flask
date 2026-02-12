@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="result-box">
+    {% if result.triage_level == 'emergency' or result.safety_flags.emergency_signs_present %}
+    <div class="emergency-banner">
+        🚨 SEEK IMMEDIATE MEDICAL ATTENTION 🚨<br>
+        <small>Call 912 (Police) or 913 (Ambulance) NOW</small>
+    </div>
+    {% endif %}
+    
+    <h2>Assessment Result</h2>
+    
+    <div class="section">
+        <h3>Your Symptoms</h3>
+        <p>{{ symptoms }}</p>
+    </div>
+    
+    <div class="section diagnosis">
+        <h3>Primary Assessment</h3>
+        <div class="diagnosis-box">
+            <strong>{{ result.primary_diagnosis.condition }}</strong>
+            <span class="confidence">Confidence: {{ (result.primary_diagnosis.confidence * 100)|int }}%</span>
+            <p>{{ result.primary_diagnosis.reasoning }}</p>
+        </div>
+    </div>
+    
+    {% if result.differential_diagnoses %}
+    <div class="section">
+        <h3>Other Possibilities</h3>
+        <ul>
+            {% for diff in result.differential_diagnoses[:3] %}
+            <li>{{ diff.condition }} ({{ diff.probability }})</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    
+    {% if result.red_flags %}
+    <div class="section red-flags">
+        <h3>⚠️ Warning Signs</h3>
+        <ul>
+            {% for flag in result.red_flags %}
+            <li>{{ flag }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    
+    <div class="section">
+        <h3>Recommended Actions</h3>
+        <ul class="actions">
+            {% for action in result.management.immediate_actions %}
+            <li>{{ action }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    {% if result.management.medication_classes %}
+    <div class="section">
+        <h3>Medications to Discuss with Doctor</h3>
+        {% for med in result.management.medication_classes %}
+        <div class="medication">
+            <strong>{{ med.class }}</strong>
+            <p>Examples: {{ med.examples|join(', ') }}</p>
+            <small>{{ med.rationale }}</small>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <div class="section">
+        <h3>Self Care</h3>
+        <ul>
+            {% for item in result.management.non_pharmacological %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h3>When to Return</h3>
+        <p>{{ result.management.follow_up }}</p>
+        {% if result.management.return_precautions %}
+        <p><strong>Seek care immediately if:</strong></p>
+        <ul>
+            {% for precaution in result.management.return_precautions %}
+            <li>{{ precaution }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    
+    {% if result.safety_flags.mandatory_human_review %}
+    <div class="alert alert-warning">
+        <strong>⚠️ Physician Review Required</strong>
+        <p>Please consult with a healthcare provider to confirm this assessment.</p>
+    </div>
+    {% endif %}
+    
+    <a href="/" class="btn-secondary">Start New Consultation</a>
+</div>
+{% endblock %}
